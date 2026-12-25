@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urwat il Wusqa Travels — Umrah Package Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-backdrop"></div>
+  <div class="page-gradient-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Top Glass Navbar -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="/static/images/logoutw.png" alt="Urwat il Wusqa Travels Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">Urwat il Wusqa Travels</div>
+          <div class="brand-subtitle">
+            <span class="lic-pill">Lic. 8488</span>
+            <span>Umrah Package Calculator &amp; Client Quote Studio</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span>Authorized Signatory</span>
+        <strong>Rana Zafar Iqbal</strong>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left: Glassmorphism Calculator -->
+      <section class="glass-panel calculator-column">
+        <!-- Package Tier -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              </span>
+              Package Category
+            </div>
+          </div>
+          <div class="tier-grid">
+            <button type="button" class="tier-card active" data-tier="shuttle">
+              <strong>Shuttle</strong>
+              <span>Bus service</span>
+            </button>
+            <button type="button" class="tier-card" data-tier="walk_10_15">
+              <strong>10–15 Min Walk</strong>
+              <span>Standard distance</span>
+            </button>
+            <button type="button" class="tier-card" data-tier="walk_5_10">
+              <strong>5–10 Min Walk</strong>
+              <span>Near Haram</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ticket, Visa, Days -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2M17.8 5.2 12 2 6.2 5.2M2 12h20"/></svg>
+              </span>
+              Ticket, Visa &amp; Duration
+            </div>
+          </div>
+          <div class="field-grid-2" style="margin-bottom: 12px;">
+            <div class="field">
+              <label for="ticketInput">Ticket Price (PKR)</label>
+              <input id="ticketInput" type="number" value="135000" min="0" />
+            </div>
+            <div class="field">
+              <label for="visaSarInput">Visa Price (SAR)</label>
+              <input id="visaSarInput" type="number" value="500" min="0" />
+              <span id="visaPkrHint" class="field-hint">= PKR 37,500 (× 75)</span>
+            </div>
+          </div>
+
+          <div class="field-grid-2" style="align-items: end;">
+            <div class="field">
+              <label for="daysInput">Total Days</label>
+              <input id="daysInput" type="number" value="15" min="3" />
+            </div>
+            <div class="pill-row">
+              <button type="button" class="clay-pill day-pill" data-days="10">10 Days</button>
+              <button type="button" class="clay-pill day-pill active" data-days="15">15 Days</button>
+              <button type="button" class="clay-pill day-pill" data-days="21">21 Days</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nights Distribution -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </span>
+              Nights Distribution
+            </div>
+            <span id="nightsMatchBadge" class="nights-badge">Matches 15 days</span>
+          </div>
+
+          <div class="toggle-row" style="margin-bottom: 12px;">
+            <span style="font-size: 0.84rem; font-weight: 600; color: var(--ink-muted);">Modify nights manually</span>
+            <label class="switch">
+              <input type="checkbox" id="customNightsToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="makkah1Nights">Makkah Leg 1</label>
+              <input id="makkah1Nights" type="number" value="4" min="0" readonly />
+            </div>
+            <div class="field">
+              <label for="madinaNights">Madina</label>
+              <input id="madinaNights" type="number" value="6" min="0" readonly />
+            </div>
+            <div class="field">
+              <label for="makkah2Nights">Makkah Leg 2</label>
+              <input id="makkah2Nights" type="number" value="4" min="0" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel Rates & Ramzan Sharif Split -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              Hotel Rates (SAR) &amp; Ramzan Sharif
+            </div>
+          </div>
+
+          <div class="toggle-row" style="margin-bottom: 14px;">
+            <span style="font-size: 0.84rem; font-weight: 600; color: var(--ink-muted);">Include Ramzan Sharif nights?</span>
+            <label class="switch">
+              <input type="checkbox" id="ramzanToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Leg 0 -->
+          <div class="leg-card">
+            <div class="leg-title-row">
+              <span class="leg-name">Makkah Pak — First Leg</span>
+              <span id="legBadge0" class="nights-badge">4 Nights</span>
+            </div>
+            <div id="ramzanBox0" class="ramzan-split-box hidden">
+              <div class="field">
+                <label for="ramzanNights0">Ramzan Sharif Nights (First Leg)</label>
+                <input id="ramzanNights0" type="number" value="0" min="0" />
+              </div>
+              <div id="splitSummary0" class="split-summary hidden">
+                <span id="normalTag0" class="tag-normal">Normal: 4n</span>
+                <span id="ramzanTag0" class="tag-ramzan">Ramzan Sharif: 0n</span>
+              </div>
+            </div>
+            <div class="field-grid-2" style="margin-top: 10px;">
+              <div id="normalRateField0" class="field">
+                <label for="normalRate0">Normal Rate (SAR)</label>
+                <input id="normalRate0" type="number" value="200" min="0" />
+              </div>
+              <div id="ramzanRateField0" class="field hidden">
+                <label for="ramzanRate0">Ramzan Sharif Rate (SAR)</label>
+                <input id="ramzanRate0" type="number" value="350" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Leg 1 -->
+          <div class="leg-card">
+            <div class="leg-title-row">
+              <span class="leg-name">Madina Pak</span>
+              <span id="legBadge1" class="nights-badge">6 Nights</span>
+            </div>
+            <div id="ramzanBox1" class="ramzan-split-box hidden">
+              <div class="field">
+                <label for="ramzanNights1">Ramzan Sharif Nights (Madina)</label>
+                <input id="ramzanNights1" type="number" value="0" min="0" />
+              </div>
+              <div id="splitSummary1" class="split-summary hidden">
+                <span id="normalTag1" class="tag-normal">Normal: 6n</span>
+                <span id="ramzanTag1" class="tag-ramzan">Ramzan Sharif: 0n</span>
+              </div>
+            </div>
+            <div class="field-grid-2" style="margin-top: 10px;">
+              <div id="normalRateField1" class="field">
+                <label for="normalRate1">Normal Rate (SAR)</label>
+                <input id="normalRate1" type="number" value="190" min="0" />
+              </div>
+              <div id="ramzanRateField1" class="field hidden">
+                <label for="ramzanRate1">Ramzan Sharif Rate (SAR)</label>
+                <input id="ramzanRate1" type="number" value="320" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Leg 2 -->
+          <div class="leg-card">
+            <div class="leg-title-row">
+              <span class="leg-name">Makkah Pak — Second Leg</span>
+              <span id="legBadge2" class="nights-badge">4 Nights</span>
+            </div>
+            <div id="ramzanBox2" class="ramzan-split-box hidden">
+              <div class="field">
+                <label for="ramzanNights2">Ramzan Sharif Nights (Second Leg)</label>
+                <input id="ramzanNights2" type="number" value="0" min="0" />
+              </div>
+              <div id="splitSummary2" class="split-summary hidden">
+                <span id="normalTag2" class="tag-normal">Normal: 4n</span>
+                <span id="ramzanTag2" class="tag-ramzan">Ramzan Sharif: 0n</span>
+              </div>
+            </div>
+            <div class="field-grid-2" style="margin-top: 10px;">
+              <div id="normalRateField2" class="field">
+                <label for="normalRate2">Normal Rate (SAR)</label>
+                <input id="normalRate2" type="number" value="180" min="0" />
+              </div>
+              <div id="ramzanRateField2" class="field hidden">
+                <label for="ramzanRate2">Ramzan Sharif Rate (SAR)</label>
+                <input id="ramzanRate2" type="number" value="350" min="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Average & Private Room -->
+        <div class="section-block">
+          <div class="field-grid-2" style="align-items: center;">
+            <div class="field">
+              <label for="avgInput">Room Average</label>
+              <input id="avgInput" type="number" step="0.1" value="4.5" min="0.1" />
+            </div>
+            <div>
+              <div class="toggle-row">
+                <span style="font-size: 0.84rem; font-weight: 600; color: var(--ink-muted);">Private Room?</span>
+                <label class="switch">
+                  <input type="checkbox" id="separateRoomToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div id="separateBedsBox" class="field hidden" style="margin-top: 8px;">
+                <label for="separateBedsInput">Private Room Beds</label>
+                <input id="separateBedsInput" type="number" value="2" min="1" max="5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="calculateBtn" class="btn-primary">Calculate Package &amp; Update Card</button>
+        <div id="errorBanner" class="error-banner"></div>
+      </section>
+
+      <!-- Right: Shareable Client Card + Agent Breakdown -->
+      <aside class="preview-sticky">
+        <div id="shareCard" class="share-card">
+          <svg class="card-pattern" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="#9c6816" stroke-width="2" stroke-dasharray="6 6" />
+            <polygon points="100,15 125,75 185,100 125,125 100,185 75,125 15,100 75,75" stroke="#0e6b6e" stroke-width="2" />
+          </svg>
+
+          <div class="card-header">
+            <div class="card-brand">
+              <img src="/static/images/logoutw.png" alt="Logo" class="card-logo" />
+              <div>
+                <div class="card-agency">Urwat il Wusqa Travels</div>
+                <div class="card-lic">Lic. 8488 • Umrah Package</div>
+              </div>
+            </div>
+            <span id="cardTierBadge" class="card-tier-badge">Shuttle</span>
+          </div>
+
+          <div class="card-price-box">
+            <div>
+              <div class="price-label">Package Price</div>
+              <div id="cardPriceValue" class="price-value">PKR 0</div>
+            </div>
+            <div class="price-meta">
+              <strong id="cardDaysMeta">14 Nights Total</strong>
+              <span id="cardRoomMeta">Sharing (Avg 4.5)</span>
+            </div>
+          </div>
+
+          <div id="itineraryList" class="itinerary-list"></div>
+
+          <div class="inclusions-title">Package Inclusions</div>
+          <div class="inclusions-grid">
+            <div class="inclusion-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Visa Included
+            </div>
+            <div class="inclusion-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Ticket Included
+            </div>
+            <div class="inclusion-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Hotel Included
+            </div>
+            <div class="inclusion-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Transport Included
+            </div>
+            <div class="inclusion-chip span-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              Zyarat Included
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="signatory-block">
+              <span>Authorized Signatory</span>
+              <strong>Rana Zafar Iqbal</strong>
+            </div>
+            <div class="card-stamp">Lic. 8488 Verified</div>
+          </div>
+        </div>
+
+        <div class="share-actions">
+          <button type="button" id="downloadPngBtn" class="btn-action accent">Download PNG</button>
+          <button type="button" id="copyTextBtn" class="btn-action">Copy WhatsApp</button>
+          <button type="button" id="printBtn" class="btn-action">Print / PDF</button>
+        </div>
+
+        <div class="glass-panel agent-breakdown">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <div class="section-title" style="font-size: 0.92rem;">Agent Cost Breakdown</div>
+          </div>
+          <div class="breakdown-row"><span>Hotel Cost</span><span id="bdHotel">—</span></div>
+          <div class="breakdown-row"><span>Ticket</span><span id="bdTicket">—</span></div>
+          <div class="breakdown-row"><span>Visa</span><span id="bdVisa">—</span></div>
+          <div class="breakdown-row"><span>2% Adjustment</span><span id="bdMargin">—</span></div>
+          <div class="breakdown-row"><span>Service Fee</span><span id="bdService">—</span></div>
+          <div class="breakdown-row"><span>Final Package Rate</span><span id="bdTotal">—</span></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>
