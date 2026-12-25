@@ -12,10 +12,22 @@
   <script src="/static/js/app.js" defer></script>
 </head>
 <body>
+  <!-- Initial Page Loader -->
+  <div id="pageLoader" class="page-loader" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-ring-wrap">
+        <div class="loader-ring"></div>
+        <img src="/static/images/logoutw.png" alt="Urwat il Wusqa Travels" class="loader-logo" />
+      </div>
+      <div class="loader-title">Urwat il Wusqa Travels</div>
+      <div class="loader-sub">Loading Umrah Package Studio…</div>
+    </div>
+  </div>
+
   <div class="page-backdrop"></div>
   <div class="page-gradient-overlay"></div>
 
-  <div class="app-shell">
+  <div id="appShell" class="app-shell is-hidden">
     <!-- Top Glass Navbar -->
     <header class="topbar">
       <div class="brand-lockup">
@@ -261,7 +273,10 @@
           </div>
         </div>
 
-        <button type="button" id="calculateBtn" class="btn-primary">Calculate Package &amp; Update Card</button>
+        <button type="button" id="calculateBtn" class="btn-primary">
+          <span class="btn-spinner hidden" id="calcSpinner"></span>
+          <span id="calcBtnText">Calculate Package &amp; Update Card</span>
+        </button>
         <div id="errorBanner" class="error-banner"></div>
       </section>
 

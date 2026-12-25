@@ -39,6 +39,11 @@ const els = {
   ramzanToggle: document.getElementById("ramzanToggle"),
   avgInput: document.getElementById("avgInput"),
   calculateBtn: document.getElementById("calculateBtn"),
+  calcSpinner: document.getElementById("calcSpinner"),
+  calcBtnText: document.getElementById("calcBtnText"),
+  shareCard: document.getElementById("shareCard"),
+  pageLoader: document.getElementById("pageLoader"),
+  appShell: document.getElementById("appShell"),
   errorBanner: document.getElementById("errorBanner"),
   // Share card elements
   cardTierBadge: document.getElementById("cardTierBadge"),
@@ -230,6 +235,11 @@ async function calculateQuote() {
     return;
   }
 
+  els.calculateBtn.disabled = true;
+  els.calcSpinner.classList.remove("hidden");
+  els.calcBtnText.textContent = "Calculating…";
+  els.shareCard.classList.add("is-loading");
+
   try {
     const res = await fetch("/api/calculate", {
       method: "POST",
@@ -246,6 +256,11 @@ async function calculateQuote() {
   } catch (err) {
     els.errorBanner.textContent = "Network error while calculating quote.";
     els.errorBanner.style.display = "block";
+  } finally {
+    els.calculateBtn.disabled = false;
+    els.calcSpinner.classList.add("hidden");
+    els.calcBtnText.textContent = "Calculate Package & Update Card";
+    els.shareCard.classList.remove("is-loading");
   }
 }
 
@@ -317,16 +332,24 @@ els.downloadPngBtn.addEventListener("click", async () => {
     showToast("Image exporter loading, please try again.");
     return;
   }
-  const canvas = await html2canvas(card, {
-    scale: 2,
-    useCORS: true,
-    backgroundColor: "#ffffff",
-  });
-  const link = document.createElement("a");
-  link.download = "urwat-il-wusqa-umrah-package.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-  showToast("Shareable card downloaded!");
+  const origText = els.downloadPngBtn.textContent;
+  els.downloadPngBtn.disabled = true;
+  els.downloadPngBtn.textContent = "Generating PNG…";
+  try {
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+    });
+    const link = document.createElement("a");
+    link.download = "urwat-il-wusqa-umrah-package.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("Shareable card downloaded!");
+  } finally {
+    els.downloadPngBtn.disabled = false;
+    els.downloadPngBtn.textContent = origText;
+  }
 });
 
 els.copyTextBtn.addEventListener("click", async () => {
@@ -355,6 +378,29 @@ els.copyTextBtn.addEventListener("click", async () => {
 
 els.printBtn.addEventListener("click", () => window.print());
 
-// Initial sync & first calculation
-syncNightsFromDays();
-calculateQuote();
+function preloadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = resolve;
+    img.onerror = resolve;
+    img.src = src;
+  });
+}
+
+async function initApp() {
+  syncNightsFromDays();
+  const readyTasks = Promise.all([
+    calculateQuote(),
+    preloadImage("/static/images/logoutw.png"),
+    preloadImage("/static/images/bg-haramain.jpg"),
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+  ]);
+  const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 2500));
+  await Promise.race([readyTasks, safetyTimeout]);
+
+  els.appShell.classList.remove("is-hidden");
+  els.pageLoader.classList.add("fade-out");
+  setTimeout(() => els.pageLoader.remove(), 400);
+}
+
+initApp();
