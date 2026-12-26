@@ -183,8 +183,8 @@ function renderQuote(quote) {
   els.cardPriceValue.textContent = formatPKR(quote.final_rate);
   els.cardDaysMeta.textContent = `${quote.total_nights} Nights Total`;
   els.cardRoomMeta.textContent = state.separateRoom
-    ? `Private Room (${els.separateBedsInput.value} Beds)`
-    : `Sharing (Avg ${els.avgInput.value})`;
+    ? "Private Room"
+    : "Sharing Room";
 
   const cityLabels = [
     (n) => `First ${n} Nights in Makkah`,
