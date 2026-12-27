@@ -42,6 +42,6 @@ while True:
     separate_room = input("Private room yes/no: ") == "yes"
     separate_room_beds = int(input("Separate room beds? : ")) if separate_room else 0
 
-    print("1- shuttle\n2- 10-15min walk\n3- 5-10min walk: ")
+    print("1- shuttle\n2- 10-15min walk\n3- 5-10min walk\n4- 15-20min walk (outside Kubri): ")
     input()
     calculate_package(*distribution, ticket, visa, separate_room, separate_room_beds)

@@ -8,6 +8,7 @@ const PACKAGE_LABELS = {
   shuttle: "Shuttle",
   walk_10_15: "10–15 Min Walk",
   walk_5_10: "5–10 Min Walk",
+  walk_15_20: "15–20 Min Walk (Outside Kubri)",
 };
 
 const state = {
@@ -187,9 +188,9 @@ function renderQuote(quote) {
     : "Sharing Room";
 
   const cityLabels = [
-    (n) => `First ${n} Nights in Makkah`,
-    (n) => `Next ${n} Nights in Madina`,
-    (n) => `Next ${n} Nights in Makkah`,
+    (n) => `First ${n} Nights in Makkah Pak`,
+    (n) => `Next ${n} Nights in Madina Pak`,
+    (n) => `Next ${n} Nights in Makkah Pak`,
   ];
 
   els.itineraryList.innerHTML = quote.legs
@@ -360,9 +361,9 @@ els.copyTextBtn.addEventListener("click", async () => {
     `Package: ${PACKAGE_LABELS[q.package_type] || "Umrah Package"}`,
     `*Price: ${formatPKR(q.final_rate)}*`,
     ``,
-    `• First ${q.legs[0].total_nights} Nights in Makkah`,
-    `• Next ${q.legs[1].total_nights} Nights in Madina`,
-    `• Next ${q.legs[2].total_nights} Nights in Makkah`,
+    `• First ${q.legs[0].total_nights} Nights in Makkah Pak`,
+    `• Next ${q.legs[1].total_nights} Nights in Madina Pak`,
+    `• Next ${q.legs[2].total_nights} Nights in Makkah Pak`,
     ``,
     `✅ Visa Included`,
     `✅ Ticket Included`,
